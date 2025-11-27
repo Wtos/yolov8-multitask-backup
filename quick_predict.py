@@ -17,10 +17,10 @@ def main():
     # 配置参数
     # ========== 路径配置 ==========
     # 模型路径：下载模型后放到这个位置
-    MODEL_PATH = "/home/chengpeng/project/cuda_acceleration/chapter7-deploy-yolo-detection/YOLOv8-multi-task/models/best.pt"
+    MODEL_PATH = "/home/chengpeng/project/cuda_acceleration/chapter7-deploy-yolo-detection/YOLOv8-multi-task/models/v4.pt"
 
     # 输入路径：你的视频/图片文件夹
-    SOURCE = "/home/chengpeng/project/cuda_acceleration/chapter7-deploy-yolo-detection/ultralytics/ultralytics/assets"
+    SOURCE = "/home/chengpeng/project/cuda_acceleration/chapter7-deploy-yolo-detection/ultralytics/ultralytics/assets/car_8.mp4"
     # =============================
 
     # 高级参数（可选修改）

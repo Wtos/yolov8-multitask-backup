@@ -47,9 +47,17 @@ def on_predict_postprocess_end(predictor):
         tracks = predictor.trackers[i].update(det, im0s[i])
         if len(tracks) == 0:
             continue
-        idx = tracks[:, -1].astype(int)
-        predictor.results[i] = predictor.results[i][idx]
-        predictor.results[i].update(boxes=torch.as_tensor(tracks[:, :-1]))
+        # ByteTrack返回: [x1,y1,x2,y2,track_id,score,cls,det_idx] (8列) 或兼容其他实现
+        # 目标格式7列: xyxy, track_id, conf, cls
+        if tracks.shape[1] >= 7:
+            reorder_idx = [0, 1, 2, 3, 4, 5, 6]
+            reordered = torch.as_tensor(tracks[:, reorder_idx], device=predictor.results[i].boxes.data.device)
+        else:
+            # 若缺少track_id列，填充-1 以保证7列格式
+            pad = torch.full((tracks.shape[0], 1), -1.0, device=predictor.results[i].boxes.data.device)
+            base = torch.as_tensor(tracks[:, :6], device=predictor.results[i].boxes.data.device)
+            reordered = torch.cat([base[:, :4], pad, base[:, 4:6]], dim=1)
+        predictor.results[i].update(boxes=reordered)
 
 
 def register_tracker(model, persist):
